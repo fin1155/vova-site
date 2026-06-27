@@ -1,0 +1,18 @@
+{
+  "generated": "2026-06-27T09:34:00+03:00",
+  "sections": [
+    {
+      "id": "mockups",
+      "label": "Mockups",
+      "groups": [
+        {
+          "slug": "letter-loved",
+          "files": [
+            { "label": "письмо.html", "path": "mockups/letter-loved/письмо.html" }
+          ]
+        }
+      ]
+    },
+    { "id": "design-systems", "label": "Design Systems", "groups": [] }
+  ]
+}
