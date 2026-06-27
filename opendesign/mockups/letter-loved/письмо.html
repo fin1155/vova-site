@@ -36,6 +36,8 @@
     overflow:hidden;
     position:fixed;
     overscroll-behavior:none;
+    -webkit-text-size-adjust:100%;
+    text-size-adjust:100%;
   }
 
   body{
@@ -265,11 +267,14 @@
 
   .finale-word{
     display:block;
+    max-width:100%;
+    overflow-wrap:break-word;
+    word-break:break-word;
     margin-top:clamp(14px,4vw,22px);
     font-family:"Playfair Display",serif;
     font-weight:600;
     font-style:normal;
-    font-size:clamp(30px,9vw,46px);
+    font-size:clamp(24px,8.5vw,46px);
     letter-spacing:.04em;
     background:linear-gradient(180deg,#f6d28a 0%,var(--gold-bright) 45%,var(--gold) 100%);
     -webkit-background-clip:text;background-clip:text;
@@ -327,6 +332,7 @@
 
   @media (max-width:380px){
     .stage p{font-size:clamp(18px,5.4vw,22px);}
+    .finale-word{font-size:clamp(22px,8vw,28px);letter-spacing:.02em;}
   }
 
   @media (prefers-reduced-motion:reduce){
@@ -396,7 +402,7 @@
         <span class="dot"></span>
         <span class="dot"></span>
       </div>
-      <div class="next-hint" id="nextHint">касание — далее</div>
+      <div class="next-hint" id="nextHint">нажми — далее</div>
     </div>
   </div>
 
@@ -429,6 +435,7 @@
     });
     idx = i;
     if(i === stages.length-1){
+      nextHint.style.animation = 'none';
       nextHint.style.opacity = '0';
       finaleWord.classList.add('bloom');
       setTimeout(spawnPetals, 900);
